@@ -1,0 +1,86 @@
+body {
+  margin: 0;
+  box-sizing: border-box;
+  background: #121212;
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  text-align: center;
+}
+
+.countdown {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: 2rem;
+}
+
+/* Tarjeta individual */
+.card {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.label {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  color: #aaa;
+  letter-spacing: 1px;
+}
+
+/* Contenedor con perspectiva para animación 3D */
+.flip {
+  position: relative;
+  width: 90px;
+  height: 110px;
+  perspective: 1000px;
+  border: 1px solid #333;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Caras de la tarjeta */
+.flip span {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  line-height: 110px;
+  font-size: 2.8rem;
+  background: #1e1e1e;
+  color: #fff;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  transition: transform 0.6s ease-in-out;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Cara frontal */
+.front {
+  transform: rotateX(0deg);
+  z-index: 2;
+}
+
+/* Cara trasera */
+.back {
+  transform: rotateX(-180deg);
+}
+
+/* Animación de giro */
+.flip.animate .front {
+  transform: rotateX(180deg);
+}
+
+.flip.animate .back {
+  transform: rotateX(0deg);
+}
